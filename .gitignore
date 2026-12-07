@@ -1,0 +1,17 @@
+# 依赖与运行时（npm install 生成，约 334 MB）
+node_modules/
+
+# 发布压缩包（通过 GitHub Releases 分发）
+*.zip
+
+# 冒烟验证产物（现已写到 %TEMP%\mcode-pet-smoke，此处仅为历史遗留兜底）
+.smoke-profile/
+smoke.png
+smoke-state.json
+
+# 日志与临时文件
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini

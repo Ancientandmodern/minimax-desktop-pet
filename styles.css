@@ -1,0 +1,369 @@
+:root {
+  --coral: #ff6b8b;
+  --coral-soft: #fff0f3;
+  --peach: #ff9a76;
+  --ink: #3a2b32;
+  --muted: #8a737d;
+  --card: rgba(255, 250, 251, 0.94);
+  --border: rgba(255, 107, 139, 0.28);
+  --bubble-scale: 1;
+  --bubble-font: 13px;
+}
+
+* { box-sizing: border-box; user-select: none; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 420px;
+  height: 620px;
+  overflow: hidden;
+  background: transparent;
+  font-family: "Microsoft YaHei UI", "Segoe UI", sans-serif;
+  color: var(--ink);
+}
+
+.stage {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 420px;
+  height: 420px;
+  pointer-events: none;
+}
+
+#pet {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  width: 320px;
+  height: 320px;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  pointer-events: auto;
+  cursor: grab;
+  z-index: 2;
+}
+
+#pet.dragging { cursor: grabbing; }
+
+/* 气泡：不可拦截鼠标事件，绝不遮挡宿主的确认按钮。
+   位置由 renderer.js 按「可见区域」计算后写入 left/top，缩放原点固定在左上角便于精确夹取。 */
+.bubble {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: scale(var(--bubble-scale));
+  transform-origin: top left;
+  max-width: 380px;
+  padding: 8px 14px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #fff5f7, #ffffff);
+  border: 1.5px solid var(--coral);
+  box-shadow: 0 6px 18px rgba(255, 107, 139, 0.25);
+  color: var(--ink);
+  font-size: var(--bubble-font);
+  font-weight: 600;
+  line-height: 1.5;
+  pointer-events: none;
+  z-index: 3;
+  animation: pop-in 0.22s ease-out;
+}
+
+.bubble.alert {
+  border-color: #ff9a3c;
+  background: linear-gradient(135deg, #fff8ee, #ffffff);
+  box-shadow: 0 6px 20px rgba(255, 154, 60, 0.35);
+}
+
+.bubble-body { white-space: pre-line; text-align: center; }
+
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(6px) scale(calc(var(--bubble-scale) * 0.92)); }
+  to { opacity: 1; transform: translateY(0) scale(var(--bubble-scale)); }
+}
+
+.panel {
+  position: absolute;
+  left: 24px;
+  top: 14px;
+  width: 372px;
+  max-height: 410px;
+  overflow-y: auto;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(58, 43, 50, 0.18);
+  padding: 10px 14px;
+  backdrop-filter: blur(10px);
+  pointer-events: auto;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.brand { display: flex; align-items: center; gap: 7px; font-size: 14px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: linear-gradient(135deg, var(--coral), var(--peach)); }
+
+.badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--coral-soft);
+  color: var(--coral);
+  font-weight: 600;
+}
+
+.icon-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+.tab {
+  flex: 1;
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tab.active {
+  background: var(--coral-soft);
+  border-color: var(--border);
+  color: var(--coral);
+}
+
+/* 额度监控条：标签 + 进度条 + 剩余百分比，单行紧凑排布 */
+.quota {
+  background: #ffffff;
+  border: 1px solid rgba(255, 107, 139, 0.16);
+  border-radius: 10px;
+  padding: 5px 10px;
+  margin-bottom: 6px;
+}
+
+.quota-row {
+  display: grid;
+  grid-template-columns: 62px 1fr 46px;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  line-height: 1.7;
+}
+
+.q-label { color: var(--muted); }
+
+.q-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 107, 139, 0.14);
+  overflow: hidden;
+}
+
+.q-track i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--peach), var(--coral));
+  transition: width 0.35s ease;
+}
+
+.q-track.low i { background: linear-gradient(90deg, #ff9a3c, #e5484d); }
+
+.quota-row strong {
+  color: var(--ink);
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.q-note {
+  margin-top: 2px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.q-note.error { color: #c2415c; }
+
+.link-btn {
+  border: none;
+  background: transparent;
+  color: var(--coral);
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+.link-btn:hover { text-decoration: underline; }
+
+.key-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+.key-row input {
+  width: 170px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 3px 6px;
+  font-size: 11.5px;
+  color: var(--ink);
+  background: #ffffff;
+  user-select: text;
+}
+.key-row input:focus { outline: 1.5px solid var(--coral); }
+.key-note { font-size: 10.5px; color: var(--muted); line-height: 1.5; margin-bottom: 8px; }
+
+/* 遥测详情：短指标走双列网格，长文本走整行并允许换行，绝不截断。 */
+.telemetry {
+  background: #ffffff;
+  border: 1px solid rgba(255, 107, 139, 0.16);
+  border-radius: 10px;
+  padding: 4px 10px;
+}
+
+.t-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 16px;
+}
+
+.t-cell,
+.t-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.t-cell span,
+.t-row span {
+  color: var(--muted);
+  flex: none;
+}
+
+.t-cell strong,
+.t-row strong {
+  color: var(--ink);
+  font-weight: 600;
+  text-align: right;
+  min-width: 0;
+  /* 长名称（技能 / 会话 / 工具）换行显示，不做省略号截断 */
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.t-row {
+  border-top: 1px dashed rgba(255, 107, 139, 0.14);
+}
+
+.t-foot {
+  margin-top: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.toggle-row, .range-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  margin-bottom: 7px;
+}
+.mini-status { font-style: normal; font-size: 10.5px; color: var(--coral); margin-left: 4px; }
+
+.range-row input[type="range"] { width: 170px; accent-color: var(--coral); }
+.range-row em { font-style: normal; color: var(--coral); font-weight: 600; margin-left: 4px; }
+.range-row select {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 12px;
+  padding: 3px 6px;
+}
+
+.preview-title { font-size: 11px; color: var(--muted); margin: 8px 0 6px; }
+.custom-skin-row { display: flex; gap: 6px; margin-bottom: 8px; }
+.custom-skin-row button { flex: 1; }
+.btn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+
+.btn-grid button, .custom-skin-row button, .line-add button {
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.btn-grid button:hover, .custom-skin-row button:hover,
+.line-add button:hover {
+  background: var(--coral-soft);
+  color: var(--coral);
+}
+
+.btn-grid .danger { color: #c2415c; }
+.btn-grid .danger:hover { background: #ffe8ee; color: #c2415c; }
+
+.hint { font-size: 10.5px; color: var(--muted); line-height: 1.7; margin-bottom: 8px; }
+.hint code { background: var(--coral-soft); color: var(--coral); padding: 1px 4px; border-radius: 4px; }
+
+.line-add { display: flex; gap: 6px; margin-bottom: 8px; }
+.line-add input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-size: 12px;
+  color: var(--ink);
+  background: #ffffff;
+  user-select: text;
+}
+.line-add input:focus { outline: 1.5px solid var(--coral); }
+
+.line-list { list-style: none; margin: 0; padding: 0; }
+.line-list li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid rgba(255, 107, 139, 0.14);
+  margin-bottom: 4px;
+}
+.line-list li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.line-list li button {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0 4px;
+}
+.line-list li button:hover { color: #c2415c; }
+.line-empty { font-size: 11px; color: var(--muted); padding: 6px 2px; }

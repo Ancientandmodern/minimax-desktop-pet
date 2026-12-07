@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MiniMax娘</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="stage">
+    <div id="bubble" class="bubble" hidden>
+      <div id="bubble-body" class="bubble-body"></div>
+    </div>
+    <canvas id="pet" width="320" height="320"></canvas>
+  </div>
+
+  <aside id="panel" class="panel" hidden>
+    <header class="panel-header">
+      <div class="brand">
+        <span class="dot"></span>
+        <strong>MiniMax娘</strong>
+        <span id="host-state" class="badge">独立待机</span>
+      </div>
+      <button id="close" class="icon-btn" title="收起">✕</button>
+    </header>
+
+    <nav class="tabs">
+      <button id="tab-monitor" class="tab active" aria-selected="true">遥测详情</button>
+      <button id="tab-settings" class="tab" aria-selected="false">演出与设置</button>
+      <button id="tab-lines" class="tab" aria-selected="false">台词</button>
+    </nav>
+
+    <section id="monitor" class="tab-body">
+      <div class="quota">
+        <div class="quota-row">
+          <span class="q-label">5 小时额度</span>
+          <div class="q-track" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i id="q-interval-fill"></i></div>
+          <strong id="q-interval">—</strong>
+        </div>
+        <div class="quota-row">
+          <span class="q-label">周额度</span>
+          <div class="q-track" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i id="q-weekly-fill"></i></div>
+          <strong id="q-weekly">—</strong>
+        </div>
+        <div id="q-note" class="q-note">点击「↻ 刷新」读取额度</div>
+      </div>
+
+      <div class="telemetry">
+        <div class="t-grid">
+          <div class="t-cell"><span>模型</span><strong id="t-model">-</strong></div>
+          <div class="t-cell"><span>上下文</span><strong id="t-ctx">0</strong></div>
+          <div class="t-cell"><span>轮次 / 步数</span><strong id="t-turns">0 / 0</strong></div>
+          <div class="t-cell"><span>输出速度</span><strong id="t-tps">0 tok/s</strong></div>
+          <div class="t-cell"><span>缓存命中</span><strong id="t-cache">0%</strong></div>
+          <div class="t-cell"><span>工具调用</span><strong id="t-tools">0</strong></div>
+        </div>
+        <div class="t-row"><span>压缩次数</span><strong id="t-compactions">0</strong></div>
+        <div class="t-row"><span>状态</span><strong id="t-state">独立待机</strong></div>
+        <div class="t-row"><span>最近工具</span><strong id="t-last-tool">无</strong></div>
+        <div class="t-row"><span>已加载技能</span><strong id="t-skills">0 个</strong></div>
+        <div class="t-row"><span>会话</span><strong id="t-session">未连接</strong></div>
+      </div>
+      <div class="t-foot">
+        <span id="t-updated">尚未读取会话数据</span>
+        <button id="q-refresh" class="link-btn" title="刷新额度与会话数据">↻ 刷新</button>
+      </div>
+    </section>
+
+    <section id="settings" class="tab-body" hidden>
+      <label class="toggle-row">
+        <span>启用动画</span>
+        <input id="animation" type="checkbox" checked />
+      </label>
+      <label class="toggle-row">
+        <span>空闲自动轮播</span>
+        <input id="rotation" type="checkbox" checked />
+      </label>
+      <label class="toggle-row">
+        <span>每轮结束播报增量</span>
+        <input id="broadcast" type="checkbox" checked />
+      </label>
+      <label class="toggle-row" id="row-autostart">
+        <span>随 MiniMax Code 自启 <em id="autostart-status" class="mini-status"></em></span>
+        <input id="autostart" type="checkbox" />
+      </label>
+      <label class="toggle-row" id="row-exit-host">
+        <span>MiniMax Code 关闭时退出</span>
+        <input id="exit-host" type="checkbox" checked />
+      </label>
+      <label class="toggle-row">
+        <span>单击先显示指标（默认只说台词）</span>
+        <input id="tap-metrics" type="checkbox" />
+      </label>
+
+      <label class="range-row">
+        <span>外观皮肤</span>
+        <select id="skin">
+          <option value="coral">🐚 经典海螺版</option>
+          <option value="m4">🐙 M4 章鱼风衣版</option>
+        </select>
+      </label>
+
+      <div class="custom-skin-row">
+        <button id="btn-upload-skin">🖼️ 上传自定义形象</button>
+        <button id="btn-reset-skin" hidden>恢复默认</button>
+      </div>
+
+      <label class="key-row">
+        <span>额度 API Key（可选）</span>
+        <input id="api-key" type="password" autocomplete="off" placeholder="留空则用本地登录凭据" />
+      </label>
+      <div class="key-note">填写后改走主推接口 /v1/token_plan/remains；留空则用 MiniMax Code 本地凭据走备用接口。Key 保存在本机偏好文件里。</div>
+
+      <label class="range-row">
+        <span>大小 <em id="size-value">320px</em></span>
+        <input id="size" type="range" min="120" max="360" step="4" value="320" />
+      </label>
+      <label class="range-row">
+        <span>不透明度 <em id="opacity-value">100%</em></span>
+        <input id="opacity" type="range" min="35" max="100" value="100" />
+      </label>
+      <label class="range-row">
+        <span>气泡大小 <em id="bubble-scale-value">100%</em></span>
+        <input id="bubble-scale" type="range" min="65" max="160" step="5" value="100" />
+      </label>
+      <label class="range-row">
+        <span>气泡字号 <em id="bubble-font-value">100%</em></span>
+        <input id="bubble-font" type="range" min="75" max="160" step="5" value="100" />
+      </label>
+      <label class="range-row">
+        <span>气泡自动收起</span>
+        <select id="bubble-auto">
+          <option value="0">关闭</option>
+          <option value="5">5 秒</option>
+          <option value="8">8 秒</option>
+          <option value="15">15 秒</option>
+          <option value="30">30 秒</option>
+        </select>
+      </label>
+
+      <div class="preview-title">场景与交互预览</div>
+      <div class="btn-grid">
+        <button data-scene="idle_quiet">🐚 海螺听海</button>
+        <button data-scene="idle_active">🎙️ 采风打拍</button>
+        <button data-scene="egg_conch">✨ 海螺彩蛋</button>
+        <button data-scene="working">🎬 导演开机</button>
+        <button data-scene="poke">👆 轻戳反应</button>
+        <button data-scene="angry">💢 小生气</button>
+        <button id="btn-finish">🎉 模拟杀青</button>
+        <button id="btn-idle">🏠 回到待机</button>
+      </div>
+
+      <div class="preview-title">程序</div>
+      <div class="btn-grid">
+        <button id="btn-follow">跟随宿主窗口</button>
+        <button id="btn-quit" class="danger">退出</button>
+      </div>
+    </section>
+
+    <section id="lines" class="tab-body" hidden>
+      <div class="hint">
+        可用占位符：<code>{model}</code> <code>{ctx}</code> <code>{turns}</code>
+        <code>{steps}</code> <code>{tools}</code> <code>{tps}</code>
+        <code>{cache}</code> <code>{last_tool}</code>
+      </div>
+      <div class="line-add">
+        <input id="line-input" type="text" maxlength="80" placeholder="输入一句台词…" />
+        <button id="line-add">＋ 添加</button>
+      </div>
+      <ul id="line-list" class="line-list"></ul>
+    </section>
+  </aside>
+
+  <script src="pet.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

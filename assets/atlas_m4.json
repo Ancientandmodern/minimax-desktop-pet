@@ -1,0 +1,1115 @@
+{
+    "version":  2,
+    "skin":  "m4",
+    "cellSize":  320,
+    "cols":  12,
+    "rows":  10,
+    "uniqueCells":  120,
+    "atlasWidth":  3840,
+    "atlasHeight":  3200,
+    "image":  "atlas_m4_320.png",
+    "skins":  {
+                  "m4":  {
+                             "label":  "M4 章鱼风衣",
+                             "image":  "atlas_m4_320.png"
+                         }
+              },
+    "states":  {
+                   "idle_default":  {
+                                        "label":  "基础待机",
+                                        "loop":  "blink"
+                                    },
+                   "idle_quiet":  {
+                                      "label":  "抱抱章鱼",
+                                      "enter":  "conch_enter",
+                                      "loop":  "conch_loop",
+                                      "loop_count":  1,
+                                      "exit":  "conch_exit",
+                                      "on_complete":  "idle_default"
+                                  },
+                   "idle_active":  {
+                                       "label":  "麦霸飙歌",
+                                       "enter":  "audio_enter",
+                                       "loop":  "audio_loop",
+                                       "loop_count":  1,
+                                       "exit":  "audio_exit",
+                                       "on_complete":  "idle_default"
+                                   },
+                   "egg_conch":  {
+                                     "label":  "章鱼捣蛋",
+                                     "play_once":  "egg_conch",
+                                     "trigger":  "explicit_egg_conch",
+                                     "in_idle_rotation":  true,
+                                     "on_complete":  "idle_default"
+                                 },
+                   "working":  {
+                                   "label":  "M4 多模态导演 · Coding",
+                                   "enter":  "director_enter",
+                                   "loop":  "director_loop",
+                                   "in_idle_rotation":  false,
+                                   "stop_boundary":  "end_of_phrase",
+                                   "event_routes":  {
+                                                        "coding_completed":  "director_finish",
+                                                        "coding_cancelled":  "director_exit",
+                                                        "coding_failed":  "director_exit"
+                                                    },
+                                   "on_complete":  "idle_default"
+                               },
+                   "held":  {
+                                "label":  "被拎起",
+                                "loop":  "interact_held"
+                            },
+                   "poke":  {
+                                "label":  "轻戳反应",
+                                "play_once":  "interact_poke",
+                                "on_complete":  "idle_default"
+                            },
+                   "angry":  {
+                                 "label":  "小生气",
+                                 "play_once":  "interact_angry",
+                                 "on_complete":  "idle_default"
+                             }
+               },
+    "idle_rotation":  [
+                          "idle_quiet",
+                          "idle_active",
+                          "egg_conch"
+                      ],
+    "clips":  {
+                  "blink":  {
+                                "label":  "同步眨眼",
+                                "loop":  true,
+                                "total_ms":  2160,
+                                "frames":  [
+                                               {
+                                                   "cell":  0,
+                                                   "col":  0,
+                                                   "row":  0,
+                                                   "ms":  120
+                                               },
+                                               {
+                                                   "cell":  0,
+                                                   "col":  0,
+                                                   "row":  0,
+                                                   "ms":  120
+                                               },
+                                               {
+                                                   "cell":  0,
+                                                   "col":  0,
+                                                   "row":  0,
+                                                   "ms":  120
+                                               },
+                                               {
+                                                   "cell":  0,
+                                                   "col":  0,
+                                                   "row":  0,
+                                                   "ms":  120
+                                               },
+                                               {
+                                                   "cell":  0,
+                                                   "col":  0,
+                                                   "row":  0,
+                                                   "ms":  120
+                                               },
+                                               {
+                                                   "cell":  0,
+                                                   "col":  0,
+                                                   "row":  0,
+                                                   "ms":  120
+                                               },
+                                               {
+                                                   "cell":  0,
+                                                   "col":  0,
+                                                   "row":  0,
+                                                   "ms":  120
+                                               },
+                                               {
+                                                   "cell":  0,
+                                                   "col":  0,
+                                                   "row":  0,
+                                                   "ms":  120
+                                               },
+                                               {
+                                                   "cell":  0,
+                                                   "col":  0,
+                                                   "row":  0,
+                                                   "ms":  120
+                                               },
+                                               {
+                                                   "cell":  0,
+                                                   "col":  0,
+                                                   "row":  0,
+                                                   "ms":  120
+                                               },
+                                               {
+                                                   "cell":  0,
+                                                   "col":  0,
+                                                   "row":  0,
+                                                   "ms":  120
+                                               },
+                                               {
+                                                   "cell":  1,
+                                                   "col":  1,
+                                                   "row":  0,
+                                                   "ms":  120
+                                               },
+                                               {
+                                                   "cell":  1,
+                                                   "col":  1,
+                                                   "row":  0,
+                                                   "ms":  120
+                                               },
+                                               {
+                                                   "cell":  0,
+                                                   "col":  0,
+                                                   "row":  0,
+                                                   "ms":  120
+                                               },
+                                               {
+                                                   "cell":  0,
+                                                   "col":  0,
+                                                   "row":  0,
+                                                   "ms":  120
+                                               },
+                                               {
+                                                   "cell":  0,
+                                                   "col":  0,
+                                                   "row":  0,
+                                                   "ms":  120
+                                               },
+                                               {
+                                                   "cell":  0,
+                                                   "col":  0,
+                                                   "row":  0,
+                                                   "ms":  120
+                                               },
+                                               {
+                                                   "cell":  0,
+                                                   "col":  0,
+                                                   "row":  0,
+                                                   "ms":  120
+                                               }
+                                           ]
+                            },
+                  "conch_enter":  {
+                                      "label":  "抱抱起手",
+                                      "loop":  false,
+                                      "total_ms":  630,
+                                      "frames":  [
+                                                     {
+                                                         "cell":  0,
+                                                         "col":  0,
+                                                         "row":  0,
+                                                         "ms":  90
+                                                     },
+                                                     {
+                                                         "cell":  2,
+                                                         "col":  2,
+                                                         "row":  0,
+                                                         "ms":  90
+                                                     },
+                                                     {
+                                                         "cell":  3,
+                                                         "col":  3,
+                                                         "row":  0,
+                                                         "ms":  110
+                                                     },
+                                                     {
+                                                         "cell":  4,
+                                                         "col":  4,
+                                                         "row":  0,
+                                                         "ms":  110
+                                                     },
+                                                     {
+                                                         "cell":  5,
+                                                         "col":  5,
+                                                         "row":  0,
+                                                         "ms":  110
+                                                     },
+                                                     {
+                                                         "cell":  6,
+                                                         "col":  6,
+                                                         "row":  0,
+                                                         "ms":  120
+                                                     }
+                                                 ]
+                                  },
+                  "conch_loop":  {
+                                     "label":  "抱抱小章鱼",
+                                     "loop":  true,
+                                     "total_ms":  2880,
+                                     "frames":  [
+                                                    {
+                                                        "cell":  7,
+                                                        "col":  7,
+                                                        "row":  0,
+                                                        "ms":  180
+                                                    },
+                                                    {
+                                                        "cell":  8,
+                                                        "col":  8,
+                                                        "row":  0,
+                                                        "ms":  180
+                                                    },
+                                                    {
+                                                        "cell":  9,
+                                                        "col":  9,
+                                                        "row":  0,
+                                                        "ms":  180
+                                                    },
+                                                    {
+                                                        "cell":  10,
+                                                        "col":  10,
+                                                        "row":  0,
+                                                        "ms":  180
+                                                    },
+                                                    {
+                                                        "cell":  11,
+                                                        "col":  11,
+                                                        "row":  0,
+                                                        "ms":  180
+                                                    },
+                                                    {
+                                                        "cell":  12,
+                                                        "col":  0,
+                                                        "row":  1,
+                                                        "ms":  180
+                                                    },
+                                                    {
+                                                        "cell":  13,
+                                                        "col":  1,
+                                                        "row":  1,
+                                                        "ms":  180
+                                                    },
+                                                    {
+                                                        "cell":  14,
+                                                        "col":  2,
+                                                        "row":  1,
+                                                        "ms":  180
+                                                    },
+                                                    {
+                                                        "cell":  15,
+                                                        "col":  3,
+                                                        "row":  1,
+                                                        "ms":  180
+                                                    },
+                                                    {
+                                                        "cell":  16,
+                                                        "col":  4,
+                                                        "row":  1,
+                                                        "ms":  180
+                                                    },
+                                                    {
+                                                        "cell":  17,
+                                                        "col":  5,
+                                                        "row":  1,
+                                                        "ms":  180
+                                                    },
+                                                    {
+                                                        "cell":  18,
+                                                        "col":  6,
+                                                        "row":  1,
+                                                        "ms":  180
+                                                    },
+                                                    {
+                                                        "cell":  19,
+                                                        "col":  7,
+                                                        "row":  1,
+                                                        "ms":  180
+                                                    },
+                                                    {
+                                                        "cell":  20,
+                                                        "col":  8,
+                                                        "row":  1,
+                                                        "ms":  180
+                                                    },
+                                                    {
+                                                        "cell":  21,
+                                                        "col":  9,
+                                                        "row":  1,
+                                                        "ms":  180
+                                                    },
+                                                    {
+                                                        "cell":  22,
+                                                        "col":  10,
+                                                        "row":  1,
+                                                        "ms":  180
+                                                    }
+                                                ]
+                                 },
+                  "conch_exit":  {
+                                     "label":  "放回帽顶",
+                                     "loop":  false,
+                                     "total_ms":  620,
+                                     "frames":  [
+                                                    {
+                                                        "cell":  6,
+                                                        "col":  6,
+                                                        "row":  0,
+                                                        "ms":  90
+                                                    },
+                                                    {
+                                                        "cell":  23,
+                                                        "col":  11,
+                                                        "row":  1,
+                                                        "ms":  90
+                                                    },
+                                                    {
+                                                        "cell":  24,
+                                                        "col":  0,
+                                                        "row":  2,
+                                                        "ms":  110
+                                                    },
+                                                    {
+                                                        "cell":  25,
+                                                        "col":  1,
+                                                        "row":  2,
+                                                        "ms":  110
+                                                    },
+                                                    {
+                                                        "cell":  26,
+                                                        "col":  2,
+                                                        "row":  2,
+                                                        "ms":  100
+                                                    },
+                                                    {
+                                                        "cell":  0,
+                                                        "col":  0,
+                                                        "row":  0,
+                                                        "ms":  120
+                                                    }
+                                                ]
+                                 },
+                  "audio_enter":  {
+                                      "label":  "摘麦起手",
+                                      "loop":  false,
+                                      "total_ms":  580,
+                                      "frames":  [
+                                                     {
+                                                         "cell":  0,
+                                                         "col":  0,
+                                                         "row":  0,
+                                                         "ms":  90
+                                                     },
+                                                     {
+                                                         "cell":  27,
+                                                         "col":  3,
+                                                         "row":  2,
+                                                         "ms":  90
+                                                     },
+                                                     {
+                                                         "cell":  28,
+                                                         "col":  4,
+                                                         "row":  2,
+                                                         "ms":  90
+                                                     },
+                                                     {
+                                                         "cell":  29,
+                                                         "col":  5,
+                                                         "row":  2,
+                                                         "ms":  100
+                                                     },
+                                                     {
+                                                         "cell":  30,
+                                                         "col":  6,
+                                                         "row":  2,
+                                                         "ms":  100
+                                                     },
+                                                     {
+                                                         "cell":  31,
+                                                         "col":  7,
+                                                         "row":  2,
+                                                         "ms":  110
+                                                     }
+                                                 ]
+                                  },
+                  "audio_loop":  {
+                                     "label":  "胶囊麦飙歌",
+                                     "loop":  true,
+                                     "total_ms":  2240,
+                                     "frames":  [
+                                                    {
+                                                        "cell":  32,
+                                                        "col":  8,
+                                                        "row":  2,
+                                                        "ms":  140
+                                                    },
+                                                    {
+                                                        "cell":  33,
+                                                        "col":  9,
+                                                        "row":  2,
+                                                        "ms":  140
+                                                    },
+                                                    {
+                                                        "cell":  34,
+                                                        "col":  10,
+                                                        "row":  2,
+                                                        "ms":  140
+                                                    },
+                                                    {
+                                                        "cell":  35,
+                                                        "col":  11,
+                                                        "row":  2,
+                                                        "ms":  140
+                                                    },
+                                                    {
+                                                        "cell":  36,
+                                                        "col":  0,
+                                                        "row":  3,
+                                                        "ms":  140
+                                                    },
+                                                    {
+                                                        "cell":  37,
+                                                        "col":  1,
+                                                        "row":  3,
+                                                        "ms":  140
+                                                    },
+                                                    {
+                                                        "cell":  38,
+                                                        "col":  2,
+                                                        "row":  3,
+                                                        "ms":  140
+                                                    },
+                                                    {
+                                                        "cell":  39,
+                                                        "col":  3,
+                                                        "row":  3,
+                                                        "ms":  140
+                                                    },
+                                                    {
+                                                        "cell":  40,
+                                                        "col":  4,
+                                                        "row":  3,
+                                                        "ms":  140
+                                                    },
+                                                    {
+                                                        "cell":  41,
+                                                        "col":  5,
+                                                        "row":  3,
+                                                        "ms":  140
+                                                    },
+                                                    {
+                                                        "cell":  42,
+                                                        "col":  6,
+                                                        "row":  3,
+                                                        "ms":  140
+                                                    },
+                                                    {
+                                                        "cell":  43,
+                                                        "col":  7,
+                                                        "row":  3,
+                                                        "ms":  140
+                                                    },
+                                                    {
+                                                        "cell":  44,
+                                                        "col":  8,
+                                                        "row":  3,
+                                                        "ms":  140
+                                                    },
+                                                    {
+                                                        "cell":  45,
+                                                        "col":  9,
+                                                        "row":  3,
+                                                        "ms":  140
+                                                    },
+                                                    {
+                                                        "cell":  46,
+                                                        "col":  10,
+                                                        "row":  3,
+                                                        "ms":  140
+                                                    },
+                                                    {
+                                                        "cell":  47,
+                                                        "col":  11,
+                                                        "row":  3,
+                                                        "ms":  140
+                                                    }
+                                                ]
+                                 },
+                  "audio_exit":  {
+                                     "label":  "收麦归位",
+                                     "loop":  false,
+                                     "total_ms":  500,
+                                     "frames":  [
+                                                    {
+                                                        "cell":  31,
+                                                        "col":  7,
+                                                        "row":  2,
+                                                        "ms":  90
+                                                    },
+                                                    {
+                                                        "cell":  48,
+                                                        "col":  0,
+                                                        "row":  4,
+                                                        "ms":  90
+                                                    },
+                                                    {
+                                                        "cell":  49,
+                                                        "col":  1,
+                                                        "row":  4,
+                                                        "ms":  100
+                                                    },
+                                                    {
+                                                        "cell":  50,
+                                                        "col":  2,
+                                                        "row":  4,
+                                                        "ms":  100
+                                                    },
+                                                    {
+                                                        "cell":  0,
+                                                        "col":  0,
+                                                        "row":  0,
+                                                        "ms":  120
+                                                    }
+                                                ]
+                                 },
+                  "egg_conch":  {
+                                    "label":  "章鱼压帽彩蛋",
+                                    "loop":  false,
+                                    "total_ms":  1810,
+                                    "frames":  [
+                                                   {
+                                                       "cell":  0,
+                                                       "col":  0,
+                                                       "row":  0,
+                                                       "ms":  100
+                                                   },
+                                                   {
+                                                       "cell":  51,
+                                                       "col":  3,
+                                                       "row":  4,
+                                                       "ms":  90
+                                                   },
+                                                   {
+                                                       "cell":  52,
+                                                       "col":  4,
+                                                       "row":  4,
+                                                       "ms":  140
+                                                   },
+                                                   {
+                                                       "cell":  53,
+                                                       "col":  5,
+                                                       "row":  4,
+                                                       "ms":  140
+                                                   },
+                                                   {
+                                                       "cell":  54,
+                                                       "col":  6,
+                                                       "row":  4,
+                                                       "ms":  140
+                                                   },
+                                                   {
+                                                       "cell":  55,
+                                                       "col":  7,
+                                                       "row":  4,
+                                                       "ms":  140
+                                                   },
+                                                   {
+                                                       "cell":  56,
+                                                       "col":  8,
+                                                       "row":  4,
+                                                       "ms":  140
+                                                   },
+                                                   {
+                                                       "cell":  57,
+                                                       "col":  9,
+                                                       "row":  4,
+                                                       "ms":  140
+                                                   },
+                                                   {
+                                                       "cell":  58,
+                                                       "col":  10,
+                                                       "row":  4,
+                                                       "ms":  140
+                                                   },
+                                                   {
+                                                       "cell":  59,
+                                                       "col":  11,
+                                                       "row":  4,
+                                                       "ms":  140
+                                                   },
+                                                   {
+                                                       "cell":  60,
+                                                       "col":  0,
+                                                       "row":  5,
+                                                       "ms":  140
+                                                   },
+                                                   {
+                                                       "cell":  61,
+                                                       "col":  1,
+                                                       "row":  5,
+                                                       "ms":  140
+                                                   },
+                                                   {
+                                                       "cell":  62,
+                                                       "col":  2,
+                                                       "row":  5,
+                                                       "ms":  100
+                                                   },
+                                                   {
+                                                       "cell":  0,
+                                                       "col":  0,
+                                                       "row":  0,
+                                                       "ms":  120
+                                                   }
+                                               ]
+                                },
+                  "director_enter":  {
+                                         "label":  "戴镜开机",
+                                         "loop":  false,
+                                         "total_ms":  690,
+                                         "frames":  [
+                                                        {
+                                                            "cell":  0,
+                                                            "col":  0,
+                                                            "row":  0,
+                                                            "ms":  90
+                                                        },
+                                                        {
+                                                            "cell":  63,
+                                                            "col":  3,
+                                                            "row":  5,
+                                                            "ms":  90
+                                                        },
+                                                        {
+                                                            "cell":  64,
+                                                            "col":  4,
+                                                            "row":  5,
+                                                            "ms":  90
+                                                        },
+                                                        {
+                                                            "cell":  65,
+                                                            "col":  5,
+                                                            "row":  5,
+                                                            "ms":  90
+                                                        },
+                                                        {
+                                                            "cell":  66,
+                                                            "col":  6,
+                                                            "row":  5,
+                                                            "ms":  120
+                                                        },
+                                                        {
+                                                            "cell":  67,
+                                                            "col":  7,
+                                                            "row":  5,
+                                                            "ms":  100
+                                                        },
+                                                        {
+                                                            "cell":  68,
+                                                            "col":  8,
+                                                            "row":  5,
+                                                            "ms":  110
+                                                        }
+                                                    ]
+                                     },
+                  "director_loop":  {
+                                        "label":  "M4 多模态导演",
+                                        "loop":  true,
+                                        "total_ms":  2560,
+                                        "frames":  [
+                                                       {
+                                                           "cell":  69,
+                                                           "col":  9,
+                                                           "row":  5,
+                                                           "ms":  160
+                                                       },
+                                                       {
+                                                           "cell":  70,
+                                                           "col":  10,
+                                                           "row":  5,
+                                                           "ms":  160
+                                                       },
+                                                       {
+                                                           "cell":  71,
+                                                           "col":  11,
+                                                           "row":  5,
+                                                           "ms":  160
+                                                       },
+                                                       {
+                                                           "cell":  72,
+                                                           "col":  0,
+                                                           "row":  6,
+                                                           "ms":  160
+                                                       },
+                                                       {
+                                                           "cell":  73,
+                                                           "col":  1,
+                                                           "row":  6,
+                                                           "ms":  160
+                                                       },
+                                                       {
+                                                           "cell":  74,
+                                                           "col":  2,
+                                                           "row":  6,
+                                                           "ms":  160
+                                                       },
+                                                       {
+                                                           "cell":  75,
+                                                           "col":  3,
+                                                           "row":  6,
+                                                           "ms":  160
+                                                       },
+                                                       {
+                                                           "cell":  76,
+                                                           "col":  4,
+                                                           "row":  6,
+                                                           "ms":  160
+                                                       },
+                                                       {
+                                                           "cell":  77,
+                                                           "col":  5,
+                                                           "row":  6,
+                                                           "ms":  160
+                                                       },
+                                                       {
+                                                           "cell":  78,
+                                                           "col":  6,
+                                                           "row":  6,
+                                                           "ms":  160
+                                                       },
+                                                       {
+                                                           "cell":  79,
+                                                           "col":  7,
+                                                           "row":  6,
+                                                           "ms":  160
+                                                       },
+                                                       {
+                                                           "cell":  80,
+                                                           "col":  8,
+                                                           "row":  6,
+                                                           "ms":  160
+                                                       },
+                                                       {
+                                                           "cell":  81,
+                                                           "col":  9,
+                                                           "row":  6,
+                                                           "ms":  160
+                                                       },
+                                                       {
+                                                           "cell":  82,
+                                                           "col":  10,
+                                                           "row":  6,
+                                                           "ms":  160
+                                                       },
+                                                       {
+                                                           "cell":  83,
+                                                           "col":  11,
+                                                           "row":  6,
+                                                           "ms":  160
+                                                       },
+                                                       {
+                                                           "cell":  84,
+                                                           "col":  0,
+                                                           "row":  7,
+                                                           "ms":  160
+                                                       }
+                                                   ]
+                                    },
+                  "director_finish":  {
+                                          "label":  "跳起杀青",
+                                          "loop":  false,
+                                          "total_ms":  1560,
+                                          "frames":  [
+                                                         {
+                                                             "cell":  85,
+                                                             "col":  1,
+                                                             "row":  7,
+                                                             "ms":  90
+                                                         },
+                                                         {
+                                                             "cell":  86,
+                                                             "col":  2,
+                                                             "row":  7,
+                                                             "ms":  110
+                                                         },
+                                                         {
+                                                             "cell":  87,
+                                                             "col":  3,
+                                                             "row":  7,
+                                                             "ms":  100
+                                                         },
+                                                         {
+                                                             "cell":  88,
+                                                             "col":  4,
+                                                             "row":  7,
+                                                             "ms":  150
+                                                         },
+                                                         {
+                                                             "cell":  89,
+                                                             "col":  5,
+                                                             "row":  7,
+                                                             "ms":  150
+                                                         },
+                                                         {
+                                                             "cell":  90,
+                                                             "col":  6,
+                                                             "row":  7,
+                                                             "ms":  110
+                                                         },
+                                                         {
+                                                             "cell":  91,
+                                                             "col":  7,
+                                                             "row":  7,
+                                                             "ms":  110
+                                                         },
+                                                         {
+                                                             "cell":  92,
+                                                             "col":  8,
+                                                             "row":  7,
+                                                             "ms":  130
+                                                         },
+                                                         {
+                                                             "cell":  93,
+                                                             "col":  9,
+                                                             "row":  7,
+                                                             "ms":  240
+                                                         },
+                                                         {
+                                                             "cell":  94,
+                                                             "col":  10,
+                                                             "row":  7,
+                                                             "ms":  140
+                                                         },
+                                                         {
+                                                             "cell":  95,
+                                                             "col":  11,
+                                                             "row":  7,
+                                                             "ms":  110
+                                                         },
+                                                         {
+                                                             "cell":  0,
+                                                             "col":  0,
+                                                             "row":  0,
+                                                             "ms":  120
+                                                         }
+                                                     ]
+                                      },
+                  "director_exit":  {
+                                        "label":  "摘镜退场",
+                                        "loop":  false,
+                                        "total_ms":  610,
+                                        "frames":  [
+                                                       {
+                                                           "cell":  85,
+                                                           "col":  1,
+                                                           "row":  7,
+                                                           "ms":  90
+                                                       },
+                                                       {
+                                                           "cell":  96,
+                                                           "col":  0,
+                                                           "row":  8,
+                                                           "ms":  110
+                                                       },
+                                                       {
+                                                           "cell":  97,
+                                                           "col":  1,
+                                                           "row":  8,
+                                                           "ms":  90
+                                                       },
+                                                       {
+                                                           "cell":  98,
+                                                           "col":  2,
+                                                           "row":  8,
+                                                           "ms":  100
+                                                       },
+                                                       {
+                                                           "cell":  99,
+                                                           "col":  3,
+                                                           "row":  8,
+                                                           "ms":  100
+                                                       },
+                                                       {
+                                                           "cell":  0,
+                                                           "col":  0,
+                                                           "row":  0,
+                                                           "ms":  120
+                                                       }
+                                                   ]
+                                    },
+                  "interact_held":  {
+                                        "label":  "拎领悬空",
+                                        "loop":  true,
+                                        "total_ms":  960,
+                                        "frames":  [
+                                                       {
+                                                           "cell":  100,
+                                                           "col":  4,
+                                                           "row":  8,
+                                                           "ms":  120
+                                                       },
+                                                       {
+                                                           "cell":  101,
+                                                           "col":  5,
+                                                           "row":  8,
+                                                           "ms":  120
+                                                       },
+                                                       {
+                                                           "cell":  102,
+                                                           "col":  6,
+                                                           "row":  8,
+                                                           "ms":  120
+                                                       },
+                                                       {
+                                                           "cell":  103,
+                                                           "col":  7,
+                                                           "row":  8,
+                                                           "ms":  120
+                                                       },
+                                                       {
+                                                           "cell":  104,
+                                                           "col":  8,
+                                                           "row":  8,
+                                                           "ms":  120
+                                                       },
+                                                       {
+                                                           "cell":  103,
+                                                           "col":  7,
+                                                           "row":  8,
+                                                           "ms":  120
+                                                       },
+                                                       {
+                                                           "cell":  102,
+                                                           "col":  6,
+                                                           "row":  8,
+                                                           "ms":  120
+                                                       },
+                                                       {
+                                                           "cell":  101,
+                                                           "col":  5,
+                                                           "row":  8,
+                                                           "ms":  120
+                                                       }
+                                                   ]
+                                    },
+                  "interact_poke":  {
+                                        "label":  "捂脸害羞",
+                                        "loop":  false,
+                                        "total_ms":  1200,
+                                        "frames":  [
+                                                       {
+                                                           "cell":  0,
+                                                           "col":  0,
+                                                           "row":  0,
+                                                           "ms":  80
+                                                       },
+                                                       {
+                                                           "cell":  105,
+                                                           "col":  9,
+                                                           "row":  8,
+                                                           "ms":  100
+                                                       },
+                                                       {
+                                                           "cell":  106,
+                                                           "col":  10,
+                                                           "row":  8,
+                                                           "ms":  110
+                                                       },
+                                                       {
+                                                           "cell":  107,
+                                                           "col":  11,
+                                                           "row":  8,
+                                                           "ms":  140
+                                                       },
+                                                       {
+                                                           "cell":  108,
+                                                           "col":  0,
+                                                           "row":  9,
+                                                           "ms":  140
+                                                       },
+                                                       {
+                                                           "cell":  109,
+                                                           "col":  1,
+                                                           "row":  9,
+                                                           "ms":  260
+                                                       },
+                                                       {
+                                                           "cell":  110,
+                                                           "col":  2,
+                                                           "row":  9,
+                                                           "ms":  140
+                                                       },
+                                                       {
+                                                           "cell":  111,
+                                                           "col":  3,
+                                                           "row":  9,
+                                                           "ms":  110
+                                                       },
+                                                       {
+                                                           "cell":  0,
+                                                           "col":  0,
+                                                           "row":  0,
+                                                           "ms":  120
+                                                       }
+                                                   ]
+                                    },
+                  "interact_angry":  {
+                                         "label":  "气鼓鼓握拳",
+                                         "loop":  false,
+                                         "total_ms":  1500,
+                                         "frames":  [
+                                                        {
+                                                            "cell":  0,
+                                                            "col":  0,
+                                                            "row":  0,
+                                                            "ms":  80
+                                                        },
+                                                        {
+                                                            "cell":  112,
+                                                            "col":  4,
+                                                            "row":  9,
+                                                            "ms":  110
+                                                        },
+                                                        {
+                                                            "cell":  113,
+                                                            "col":  5,
+                                                            "row":  9,
+                                                            "ms":  120
+                                                        },
+                                                        {
+                                                            "cell":  114,
+                                                            "col":  6,
+                                                            "row":  9,
+                                                            "ms":  140
+                                                        },
+                                                        {
+                                                            "cell":  115,
+                                                            "col":  7,
+                                                            "row":  9,
+                                                            "ms":  180
+                                                        },
+                                                        {
+                                                            "cell":  116,
+                                                            "col":  8,
+                                                            "row":  9,
+                                                            "ms":  240
+                                                        },
+                                                        {
+                                                            "cell":  117,
+                                                            "col":  9,
+                                                            "row":  9,
+                                                            "ms":  260
+                                                        },
+                                                        {
+                                                            "cell":  118,
+                                                            "col":  10,
+                                                            "row":  9,
+                                                            "ms":  140
+                                                        },
+                                                        {
+                                                            "cell":  119,
+                                                            "col":  11,
+                                                            "row":  9,
+                                                            "ms":  110
+                                                        },
+                                                        {
+                                                            "cell":  0,
+                                                            "col":  0,
+                                                            "row":  0,
+                                                            "ms":  120
+                                                        }
+                                                    ]
+                                     }
+              }
+}

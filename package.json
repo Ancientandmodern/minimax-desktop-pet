@@ -1,0 +1,15 @@
+{
+  "name": "mcode-companion",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Independent Electron desktop companion (MiniMax娘) for MiniMax Code",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check main.cjs && node --check preload.cjs && node --check session-monitor.cjs && node --check quota.cjs && node --check compaction.cjs && node --check pet.js && node --check renderer.js && node --check tests/monitor.test.cjs && node --check tests/runtime.test.cjs && node --check tests/quota.test.cjs",
+    "test": "node tests/monitor.test.cjs && node tests/runtime.test.cjs && node tests/quota.test.cjs"
+  },
+  "devDependencies": {
+    "electron": "^39.2.7"
+  }
+}
